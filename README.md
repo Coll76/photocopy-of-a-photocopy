@@ -4,6 +4,7 @@
 
 - **Write-up (2 pages):** [`writeup/Photocopy_of_a_Photocopy.pdf`](writeup/Photocopy_of_a_Photocopy.pdf)
 - **Slides used in the video:** [`writeup/Photocopy_slides.pdf`](writeup/Photocopy_slides.pdf)
+- **Video script:** [`writeup/video_script.pdf`](writeup/video_script.pdf) (text version: `writeup/video_script.txt`)
 
 ## Results at a glance
 
@@ -81,6 +82,7 @@ $P analyze --run gemini
 # 4. Rebuild the write-up PDF, the slides and the clickable judge-audit page
 .venv/bin/python writeup/build_pdf.py 9.4
 .venv/bin/python writeup/build_slides.py
+.venv/bin/python writeup/build_script.py
 PYTHONPATH=. .venv/bin/python writeup/audit_page.py
 ```
 
