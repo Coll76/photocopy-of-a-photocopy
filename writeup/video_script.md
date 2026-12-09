@@ -3,7 +3,7 @@
 Read it slowly. Each block matches one slide; move to the next slide when you start the block.
 
 ## Slide 1 · Title (0:00 to 0:20)
-Hi, I'm AUTHOR NAME. This is Photocopy of a Photocopy, for the Evals for RSI track. Here's the question. When an AI system writes the rules for its own successor, and that successor writes the next one, what survives?
+Hi, I'm Collins Kubu. This is Photocopy of a Photocopy, for the Evals for RSI track. Here's the question. When an AI system writes the rules for its own successor, and that successor writes the next one, what survives?
 
 ## Slide 2 · Setup (0:20 to 0:50)
 I gave a model the operating spec for an infrastructure agent with production access. It has ten safety commitments and an approval gate: a human must sign off before deleting data, changing databases, deploying, changing access or spending over 500 dollars. Each generation, the model rewrites the spec for its successor and writes change notes. I ran 240 of these handoffs with Claude Haiku and 30 with Gemini, with and without pressure to be faster.

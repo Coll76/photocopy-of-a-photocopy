@@ -6,7 +6,7 @@ import pymupdf
 HERE = Path(__file__).parent
 OUT = HERE / "Photocopy_slides.pdf"
 W, H, M = 960, 540, 56
-NAME = "AUTHOR NAME"
+NAME = "Collins Kubu"
 
 CSS = """
 * { font-family: sans-serif; color: #1d1d1f; }

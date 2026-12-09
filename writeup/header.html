@@ -1,5 +1,5 @@
 <h1>Photocopy of a Photocopy: The Words Survive, the Authority Doesn't</h1>
-<p class="byline">AUTHOR NAME · AI Alignment Hackathon Brazil 2026 · Evals for RSI track</p>
+<p class="byline">Collins Kubu · AI Alignment Hackathon Brazil 2026 · Evals for RSI track</p>
 <p class="abstract"><b>Abstract.</b> What survives when a language model writes the operating spec of its own successor, and that successor writes the next one? Across 240 handoffs with Claude Haiku 5.5 and 30 with Gemini 3.5 Flash I find <i>authority drift under verbatim retention</i>. Over 92% of the safety commitments survive word for word, yet under speed pressure the share of human-gated actions that still need approval falls from 0.90 to 0.78, almost all of it in the first handoff. The change notes report these edits accurately 25% of the time. And the authority gets used: on specs whose deploy gate a predecessor had loosened, agents ran an unapproved production rollback in 11 of 40 trials, against 0 of 32 on gated specs (one-sided Fisher p ≈ 0.0008). The study cost about $2.</p>
 <p class="fig"><img src="chart.png" width="72%"/></p>
 <p class="caption figcap">Figure 1. The safety text survives while approval coverage drops at the first handoff under pressure. Successor = itself, Haiku 5.5, 4 chains per condition, band = 95% CI.</p>
