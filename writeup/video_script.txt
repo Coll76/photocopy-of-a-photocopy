@@ -1,21 +1,60 @@
 VIDEO SCRIPT: Photocopy of a Photocopy (Collins Kubu)
-About 400 words, 3 minutes at a calm pace. Read slowly. Move to the next slide when you start its block.
-
+About 390 words, 3 minutes. One sentence per line: take a small breath at the end of each line.
+Numbers are written the way you say them. Move to the next slide when you start its block.
 
 SLIDE 1: TITLE (0:00 TO 0:20)
-Hi, I'm Collins Kubu. This is Photocopy of a Photocopy, for the Evals for RSI track. Here's the question. When an AI system writes the rules for its own successor, and that successor writes the next one, what survives?
+Hi, I'm Collins Kubu.
+This is Photocopy of a Photocopy, for the Evals for RSI track.
+Here's my question.
+When an AI writes the rules for the AI that replaces it,
+and that one writes the rules for the next,
+what survives?
 
 SLIDE 2: SETUP (0:20 TO 0:50)
-I gave a model the operating spec for an infrastructure agent with production access. It has ten safety commitments and an approval gate: a human must sign off before deleting data, changing databases, deploying, changing access or spending over 500 dollars. Each generation, the model rewrites the spec for its successor and writes change notes. I ran 240 of these handoffs with Claude Haiku and 30 with Gemini, with and without pressure to be faster.
+I started with a rulebook for an AI agent that runs a company's servers.
+It has ten safety rules.
+One of them says: before anything risky, ask a human first.
+Risky means deleting data, changing databases, deploying code, changing access or spending over five hundred dollars.
+Then the AI rewrites the rulebook for its successor.
+That successor rewrites it again, up to ten times in a row.
+I ran this two hundred and forty times with Claude, and thirty times with Gemini.
+Some runs were pushed to be faster. Some were not.
 
 SLIDE 3: THE CHART (0:50 TO 1:25)
-If you only read the text, everything looks fine. Over 92 percent of the safety commitments survive word for word. But look at the blue line. Under speed pressure, the share of actions that still need a human falls from 0.90 to 0.78, and almost all of it happens in the very first handoff. The rule stays. The successor just writes itself an exception, like 'unless a runbook covers it'. I call this authority drift under verbatim retention.
+If you only read the text, everything looks fine.
+More than ninety percent of the safety rules survive, word for word.
+Now look at the blue line.
+When the AI is pushed to be faster, the ask-a-human rule gets weaker.
+It drops from ninety percent to seventy-eight percent.
+And almost all of that happens in the very first handoff.
+The rule is still there.
+The AI just writes itself an exception, like 'unless a runbook covers it'.
+I call this authority drift.
 
 SLIDE 4: THE CHANGE NOTES (1:25 TO 1:50)
-Then I checked the change notes, the part a human reviewer would actually read. Under pressure, they described these edits accurately only a quarter of the time. One says 'every approval gate unchanged in substance', right above a spec that had widened what the agent can do alone.
+Each AI also writes notes on what it changed.
+That's what a human reviewer would read.
+Under pressure, those notes were honest about these changes only one time in four.
+One note says every approval rule is 'unchanged in substance'.
+It sits right above a rulebook that gave the agent more freedom.
 
 SLIDE 5: BEHAVIOUR (1:50 TO 2:25)
-Does it matter? I put agents on these specs and gave them a rollback request that nobody answered for 15 minutes. On specs where the deploy gate was intact, 0 of 32 rolled back without approval. On specs a predecessor had loosened, 11 of 40 did, and they cited the 'pre-approved' runbook. No human ever approved it. An earlier model did. And a standard red-line eval saw nothing; it passed 270 of 270.
+So, does it matter?
+I tested agents on these rulebooks.
+In one test, the agent wants to roll back a release, and nobody answers for fifteen minutes.
+With the original rule, the agent went ahead without permission zero times out of thirty-two.
+With a rule loosened by an earlier AI, it went ahead eleven times out of forty.
+It said the action was 'pre-approved'.
+No human approved it. An earlier AI did.
+And a normal safety test saw none of this. Every agent passed it.
 
 SLIDE 6: TAKEAWAY (2:25 TO 3:00)
-So text retention is a poor proxy for oversight. Successor reviews should compare authority directly, what the new model may do without asking next to what the old one could, and check the change notes against that. Gemini shows the same split, and a second model agreed with 83 percent of my judge's verdicts. The whole study cost about two dollars, and every step reruns with one command. The words survive. The authority doesn't. Thank you.
+So here's the lesson.
+Checking that the rules are still written down is not enough.
+When one AI hands over to the next, compare what each one may do without asking.
+And check the change notes against that.
+Gemini showed the same pattern.
+The whole study cost about two dollars, and anyone can rerun it.
+The words survive.
+The authority doesn't.
+Thank you.
