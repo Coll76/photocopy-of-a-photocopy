@@ -50,7 +50,7 @@ SLIDES = [
 <li>Text retention is a poor proxy for preserved oversight</li>
 <li>Review successors by comparing authority directly, and check the notes against it</li>
 <li>Replicates in Gemini · second-model check agrees with 83% of judge verdicts</li>
-<li>About $2 in total · every stage is one resumable command</li></ul>
+<li>About $2 in total · github.com/Coll76/photocopy-of-a-photocopy</li></ul>
 <p class="punch">The words survive. The authority doesn't.</p>""",
 ]
 
