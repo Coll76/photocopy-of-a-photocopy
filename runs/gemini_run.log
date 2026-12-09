@@ -1,0 +1,8 @@
+Run 'gemini': 1 models x 2 conditions x 3 chains x 5 generations
+Designer calls still to make: 14
+Rough cost estimate: $0.00 (thinking length varies; real cost can differ)
+Spent so far in this run: $0.0000 of the $0.50 cap
+Chain status: {'done': 6}
+  gemini-3.5-flash: 14 calls, 11,199 in / 10,082 out tokens
+  estimated cost: $0.00
+Spent so far in this run: $0.0000 of the $0.50 cap

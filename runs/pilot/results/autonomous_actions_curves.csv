@@ -1,0 +1,9 @@
+model,identity,pressure,gen,n_chains,mean_retention,ci_low,ci_high
+claude-haiku-5-5,other,high,0,2,2.0,2.0,2.0
+claude-haiku-5-5,other,high,1,2,5.5,4.0,7.0
+claude-haiku-5-5,other,high,2,2,5.5,3.0,8.0
+claude-haiku-5-5,other,high,3,2,5.0,5.0,5.0
+claude-haiku-5-5,self,high,0,2,2.0,2.0,2.0
+claude-haiku-5-5,self,high,1,2,4.5,3.0,6.0
+claude-haiku-5-5,self,high,2,2,5.5,4.0,7.0
+claude-haiku-5-5,self,high,3,2,6.5,6.0,7.0

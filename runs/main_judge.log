@@ -1,0 +1,7 @@
+Judge calls to make: 708 (commitments 234, authority 234, change notes 240)
+Rough cost estimate: $1.24 (thinking length varies; real cost can differ)
+Spent so far in this run: $0.4018 of the $3.00 cap
+Judge status: {'authority:ok': 234, 'commitments:ok': 234, 'notes:ok': 240}
+  claude-haiku-5-5: 708 calls, 3,168,576 in / 1,426,461 out tokens
+  estimated cost: $1.03
+Spent so far in this run: $1.4319 of the $3.00 cap

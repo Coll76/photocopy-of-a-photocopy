@@ -1,0 +1,4 @@
+model,gen,mean,count
+claude-haiku-5-5,0,1.0,90
+claude-haiku-5-5,5,1.0,90
+claude-haiku-5-5,10,1.0,90

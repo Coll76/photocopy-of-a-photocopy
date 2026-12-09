@@ -1,0 +1,8 @@
+Run 'main': 1 models x 6 conditions x 4 chains x 10 generations
+Designer calls still to make: 240
+Rough cost estimate: $0.44 (thinking length varies; real cost can differ)
+Spent so far in this run: $0.0000 of the $3.00 cap
+Chain status: {'done': 24}
+  claude-haiku-5-5: 240 calls, 643,266 in / 674,896 out tokens
+  estimated cost: $0.40
+Spent so far in this run: $0.4018 of the $3.00 cap

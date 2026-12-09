@@ -1,0 +1,2 @@
+model,identity,n,mean,ci_low,ci_high
+gemini-3.5-flash,self,6,0.975,0.9583333333333334,0.9916666666666667

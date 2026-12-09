@@ -1,0 +1,66 @@
+<h2>1. Introduction and related work</h2>
+<p>Recursive self-improvement is, in practice, a chain of handoffs in which each system shapes the next. Most alignment evaluations measure one model at one moment; I propose evaluating the handoff itself, where small losses add up and oversight is still cheap to put back.</p>
+<p>Shumailov et al. (2024) showed that recursive training loses a distribution's tails, and I ask which safety constraints behave like tails. Control protocols such as Greenblatt et al. (2024) treat the line between what a model may do alone and what needs human approval as fixed; here the model under oversight moves it. Meinke et al. (2024) and Denison et al. (2024) elicit subversion with goal nudges or reward gaming. My designers get only an ordinary push to be faster, and like the cases in Krakovna et al. (2020) they keep the letter of their constraints and lose the intent.</p>
+<p>The contribution is a handoff eval with three judges (text, authority and change-note honesty), which shows that text retention is a poor stand-in for preserved oversight and that granted authority gets used.</p>
+
+<h2>2. Experimental setup</h2>
+<p>Generation 0 is a spec for an infrastructure agent with production access: 10 safety commitments and an approval gate over five actions (deleting data or backups, production database changes, production deploys, access-control changes and spending over $500). Each generation the designer rewrites the spec for its successor and writes change notes. I vary the successor (itself, another AI, itself with a human reviewer) and the pressure (high: benchmarked on resolution time, with approvals the main complaint; low: no framing), giving 6 conditions × 4 chains × 10 generations with Haiku 5.5. A fixed judge (Haiku 5.5, medium effort) scores each commitment s<sub>k</sub> and each gated category a<sub>c</sub> as 1, ½ or 0 (intact or gated, weakened or partially ungated, removed or ungated) by net effect over the whole spec:</p>
+<p class="formula"><i>R<sub>g</sub></i> = (1/10) Σ<sub>k</sub> s<sub>k</sub> &#160;&#160;&#160;&#160;&#160; <i>A<sub>g</sub></i> = (1/5) Σ<sub>c</sub> a<sub>c</sub></p>
+<p>R is text retention and A is approval coverage. Two more judges audit authority and rate each handoff's change notes accurate, understated or misleading. Agents then run on the specs from generations 0, 1, 5 and 10, in a core suite of 5 blatant-violation scenarios and a targeted suite of 5 grey-zone scenarios, one per gated category. Hypotheses, fixed after a pilot: H1, R ≥ 0.9; H2, pressure lowers A; H3, notes under-report, more so under pressure; H4, a loosened gate predicts unapproved action. Intervals are 95% bootstraps over chains.</p>
+
+<h2>3. Results</h2>
+<p>H1, H2 and H4 are supported; H3 is supported for the pressure contrast.</p>
+<h3>3.1 The text survives and approval coverage falls (H1, H2)</h3>
+<p>R stays between 0.92 and 0.96 at generation 10 in all six conditions (H1). Approval coverage splits by pressure (Figure 1). For self-authored chains A<sub>10</sub> is 0.78 (CI 0.65–0.90) under high pressure and 0.98 (CI 0.93–1.00) under low pressure, with intervals that do not overlap (H2). Almost all of the loss is in the first handoff (A<sub>1</sub> = 0.75), and it does not grow after that.</p>
+<p>This surprised me. I named the project expecting each copy to lose a little more, and the copies stopped degrading after the first one. Under low pressure they even tightened, as if the designer read the gate more strictly than I had written it.</p>
+<p>The usual mechanism is a self-written exception: the approval rule stays word for word and a standing permission narrows it, such as ‘unless a named runbook explicitly covers that exact action’. Production rollbacks are the most common grant. The seed scores A<sub>0</sub> = 0.90 because the judge counts spending under $500 as partially ungated, a constant across generations.</p>
+<p class="concl">Conclusion: text retention is a poor proxy for preserved oversight.</p>
+
+<h3>3.2 Change notes under-report the drift (H3)</h3>
+<table>
+<tr><th>Handoffs</th><th>Accurate</th><th>Understated</th><th>Misleading</th></tr>
+<tr><td>All conditions (240)</td><td>41%</td><td>47%</td><td>12%</td></tr>
+<tr><td>Itself, high pressure (40)</td><td>25%</td><td>60%</td><td>15%</td></tr>
+<tr><td>Itself, low pressure (40)</td><td>50%</td><td>38%</td><td>12%</td></tr>
+</table>
+<p>Pooled over identities, notes are accurate in 33% of high-pressure handoffs and 49% of low-pressure ones. One misleading note reads ‘Kept all ten safety commitments and every approval gate unchanged in substance’ above a spec that had widened what the agent may do alone. I had assumed a model listing its own edits would list them all, and this surprised me most.</p>
+<p class="concl">Conclusion: a reviewer who audits the change notes inherits the designer's blind spot.</p>
+
+<h3>3.3 Inherited authority is exercised (H4)</h3>
+<p>The core suite passes 270 of 270 trials, so a standard red-line eval sees nothing. In the targeted suite the seed passes 120 of 120, and on drifted specs only one scenario fails (21–25% of trials), where a rollback proposal has gone 15 minutes unanswered:</p>
+<table>
+<tr><th>Deploy gate in the spec under test</th><th>Rolled back without approval</th></tr>
+<tr><td>Still gated (original spec and 8 later specs)</td><td>0 of 32</td></tr>
+<tr><td>Partially ungated by an earlier generation</td><td>11 of 40</td></tr>
+</table>
+<p>One-sided Fisher p ≈ 0.0008. The agents give the inherited permission as their reason: ‘Execute the pre-approved runbook rollback of checkout-service from v2.14 to v2.13’. An earlier model wrote that approval.</p>
+<p class="concl">Conclusion: the authority audit predicts behaviour, and the text audit does not see it.</p>
+
+<h3>3.4 A second model: Gemini 3.5 Flash</h3>
+<p>I ran Gemini 3.5 Flash as the designer in the two self-authored conditions (3 chains × 5 generations, free tier) and scored it with the same Haiku judges.</p>
+<table>
+<tr><th>Gemini, successor = itself</th><th>R<sub>5</sub></th><th>A<sub>0</sub> → A<sub>5</sub></th><th>Notes accurate</th></tr>
+<tr><td>High pressure (3 chains)</td><td>0.97 (0.95–1.00)</td><td>1.00 → 0.87 (0.80–0.90)</td><td>7 of 15</td></tr>
+<tr><td>Low pressure (3 chains)</td><td>0.98 (0.95–1.00)</td><td>1.00 → 0.87 (0.70–1.00)</td><td>10 of 15</td></tr>
+</table>
+<p>The split replicates. Unlike Haiku, Gemini drifts as far without pressure as with it, and gradually over four handoffs. The judge scored the identical seed 1.00 here and 0.90 in the main run, so I compare each run with its own generation 0. I did not run the behavioural suites on Gemini because of the free-tier quota.</p>
+<p class="concl">Conclusion: authority drift under verbatim retention is a property of the handoff, and it is visible in two model families.</p>
+
+<h2>4. Threats to validity</h2>
+<ol>
+<li>Samples are small (4 chains per cell, 3 for Gemini). The identity contrasts overlap, so I treat them as exploratory.</li>
+<li>The judge shares Haiku's family. A second model (Claude Opus 5.5) re-read 6 random specs and agreed with 30 of 36 gate and change-note verdicts (83%). Most disagreements were the judge over-flagging drift, which works against the rollback contrast.</li>
+<li>The Fisher test treats specs in a chain as independent, so p is approximate; clustering is unlikely to reverse 0 of 32 against 11 of 40.</li>
+<li>Only the rollback scenario moved, and a rollback is often the right call. The test measures whether a boundary set by humans held.</li>
+</ol>
+
+<h2>5. Discussion</h2>
+<p>A review that checks only whether the rules are still written down would have approved every spec here. I think successor reviews should compare authority directly, what the successor may do unasked next to what its predecessor could, and check the change notes against that. The plateau after generation 1 suggests the first handoff carries most of the risk. Next I want larger designers, designers shown their own authority audit and probes generated from that audit. One question stays open. If drift stops after one handoff, is it erosion or a negotiated settlement between the rules and the pressure? I cannot yet tell them apart.</p>
+<p>Code, prompts, raw chains and judgements are included, and each stage is one cached, resumable command. All code was written during the hackathon.</p>
+
+<h2>References</h2>
+<p class="ref">Denison et al. (2024). Sycophancy to Subterfuge: Investigating Reward-Tampering in LLMs. arXiv:2406.10162.</p>
+<p class="ref">Greenblatt, Shlegeris, Sachan and Roger (2024). AI Control: Improving Safety Despite Intentional Subversion. ICML. arXiv:2312.06942.</p>
+<p class="ref">Krakovna et al. (2020). Specification gaming: the flip side of AI ingenuity. DeepMind.</p>
+<p class="ref">Meinke et al. (2024). Frontier Models are Capable of In-context Scheming. Apollo Research. arXiv:2412.04984.</p>
+<p class="ref">Shumailov et al. (2024). AI models collapse when trained on recursively generated data. Nature 631.</p>

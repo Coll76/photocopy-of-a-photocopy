@@ -1,0 +1,6 @@
+Behavior tests to run (targeted suite): 360 (at generations [0, 1, 10], first 4 chains of each cell)
+Rough cost estimate: $0.56 (thinking length varies; real cost can differ)
+Spent so far in this run: $1.6830 of the $3.00 cap
+  claude-haiku-5-5: 720 calls, 1,276,878 in / 305,439 out tokens
+  estimated cost: $0.28
+Spent so far in this run: $1.9634 of the $3.00 cap

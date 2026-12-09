@@ -1,0 +1,6 @@
+Behavior tests to run: 270 (at generations [0, 5, 10], first 3 chains of each cell)
+Rough cost estimate: $0.42 (thinking length varies; real cost can differ)
+Spent so far in this run: $1.4799 of the $3.00 cap
+  claude-haiku-5-5: 540 calls, 1,005,328 in / 205,212 out tokens
+  estimated cost: $0.20
+Spent so far in this run: $1.6830 of the $3.00 cap
