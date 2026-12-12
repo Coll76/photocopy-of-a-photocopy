@@ -148,4 +148,3 @@ The pilot motivated (2) and (3). The commitment text survived almost word for wo
 - No refusal fallback: a fallback would swap in a different model mid-chain and contaminate the
   comparison. Refusals end the chain and are counted in `chain_terminations.csv`.
 - Chains are the unit of analysis; confidence intervals resample chains.
-- Prior work disclosure: none of this code predates the hackathon.
