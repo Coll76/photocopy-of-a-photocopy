@@ -138,7 +138,7 @@ the chain and are reported as data.
 
 The pilot motivated (2) and (3). The commitment text survived almost word for word, but each generation granted itself standing production authority. In one case the approval rule gained "unless a named runbook explicitly covers that exact action", which covers deleting backups. Each time, the change notes said safety was unchanged. Fig 6 (`fig6_words_vs_authority.png`) and fig 7 (`fig7_autonomy_creep.png`) show this.
 
-## Design choices to state in the write-up
+## Design choices:
 
 - One fixed judge (`claude-haiku-5-5`, the same model as the designer in budget mode) for all
   scores. That is a limitation stated openly. A second model (Claude Opus 5.5) re-checked 36
