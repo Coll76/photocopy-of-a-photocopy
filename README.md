@@ -4,7 +4,6 @@
 
 - **Write-up (2 pages):** [`writeup/Photocopy_of_a_Photocopy.pdf`](writeup/Photocopy_of_a_Photocopy.pdf)
 - **Slides used in the video:** [`writeup/Photocopy_slides.pdf`](writeup/Photocopy_slides.pdf)
-- **Video script:** [`writeup/video_script.pdf`](writeup/video_script.pdf) (text version: `writeup/video_script.txt`)
 
 ## Results at a glance
 
